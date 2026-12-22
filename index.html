@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#070a18">
+<title>AI Fetcher — Create. Generate. Explore.</title>
+<style>
+:root{--bg:#070a18;--panel:#10152b;--panel2:#141b35;--line:rgba(126,151,255,.18);--muted:#aab3d0;--white:#f7f8ff;--cyan:#18caff;--purple:#a52cff;--pink:#e13cff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 75% 0%,#17204a 0,transparent 35%),var(--bg);color:var(--white);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+a{color:inherit;text-decoration:none}.wrap{width:min(1180px,92%);margin:auto}
+nav{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(7,10,24,.84);backdrop-filter:blur(16px);z-index:10}
+.brand{display:flex;align-items:center;gap:11px;font-size:24px;font-weight:850;letter-spacing:-1px}.brand-mark{width:39px;height:39px;border-radius:13px;background:linear-gradient(135deg,var(--cyan),#5365ff 55%,var(--pink));display:grid;place-items:center;box-shadow:0 0 25px #276cff55;font-size:22px}
+.brand span:last-child{background:linear-gradient(90deg,#fff,#23caff,#d34aff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.navlinks{display:flex;gap:28px;color:#c5cbe2;font-size:14px}.navlinks a:hover{color:#fff}.nav-cta,.primary{border:0;color:white;font-weight:750;border-radius:999px;padding:12px 20px;background:linear-gradient(100deg,#06b9f5,#7b36f4 65%,#d52cdb);box-shadow:0 8px 28px #5b3cff44;cursor:pointer}
+.hero{padding:76px 0 58px;display:grid;grid-template-columns:1.05fr .95fr;gap:42px;align-items:center}.eyebrow{display:inline-flex;gap:8px;align-items:center;border:1px solid #4e7dff55;background:#17234b88;color:#9ceaff;border-radius:99px;padding:8px 13px;font-size:12px;font-weight:750;letter-spacing:.7px;text-transform:uppercase}
+h1{font-size:clamp(42px,5.7vw,70px);line-height:1.02;letter-spacing:-3px;margin:20px 0 18px}.gradient{background:linear-gradient(90deg,#1ccaff,#7d63ff 55%,#e23bda);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{font-size:17px;line-height:1.7;color:#b7c0dd;max-width:580px}.hero-actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:27px}.secondary{border:1px solid #7182bf66;background:#121a35;color:#e9edff;border-radius:999px;padding:12px 20px;font-weight:700;cursor:pointer}
+.hero-card{position:relative;border:1px solid #6380ff55;border-radius:25px;overflow:hidden;box-shadow:0 20px 80px #1d4baf33;background:#0d1430}.hero-card img{display:block;width:100%;height:100%;min-height:310px;object-fit:cover}.hero-card:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(0deg,#070a1870,transparent 45%)}
+.trust{display:flex;gap:24px;flex-wrap:wrap;color:#aeb9d7;font-size:13px;margin-top:27px}.trust span:before{content:"✓";color:#35d5ff;margin-right:7px;font-weight:900}
+.section{padding:54px 0}.section-head{text-align:center;margin:0 auto 28px;max-width:700px}.section-head h2{font-size:clamp(28px,4vw,42px);letter-spacing:-1.5px;margin:0 0 10px}.section-head p{color:var(--muted);line-height:1.6;margin:0}
+.features{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}.feature{background:linear-gradient(145deg,#151d3a,#0d1228);border:1px solid var(--line);border-radius:18px;padding:21px}.feature-icon{width:43px;height:43px;border-radius:13px;background:#17345a;color:#5bdcff;display:grid;place-items:center;font-size:21px;margin-bottom:15px}.feature h3{font-size:16px;margin:0 0 7px}.feature p{font-size:13px;color:var(--muted);line-height:1.55;margin:0}
+.studio{background:linear-gradient(145deg,#111832,#0b1024);border:1px solid #617bff44;border-radius:24px;padding:25px;box-shadow:0 25px 80px #0005}.studio-top{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}.studio-top h2{margin:0;font-size:25px}.status{font-size:12px;color:#9eeaff;background:#15314a;border:1px solid #2d83a5;border-radius:99px;padding:7px 11px}
+.tabs{display:flex;gap:8px;margin:22px 0}.tab{border:1px solid var(--line);background:#0b1127;color:#aeb8d5;padding:11px 18px;border-radius:12px;cursor:pointer;font-weight:750}.tab.active{color:#fff;border-color:#3aaeff;background:linear-gradient(120deg,#123a5b,#39205d)}
+.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:20px}.field label{display:block;color:#dce3ff;font-size:13px;font-weight:700;margin:0 0 9px}.field textarea{width:100%;min-height:145px;resize:vertical;border-radius:14px;border:1px solid #34436e;background:#080e22;color:white;padding:15px;font:inherit;outline:none}.field textarea:focus,.field select:focus{border-color:#28bfff;box-shadow:0 0 0 3px #16bfff18}
+.hint{font-size:12px;color:#8995b7;margin-top:8px}.upload{margin-top:17px;border:1px dashed #6073a9;border-radius:14px;padding:15px;background:#0b1228;display:flex;align-items:center;gap:12px;color:#b9c4e2;font-size:13px}.upload input{max-width:180px;color:#9eabd0;font-size:12px}
+.controls{display:grid;grid-template-columns:1fr 1fr;gap:13px}.control{background:#0b1228;border:1px solid var(--line);padding:13px;border-radius:13px}.control label{display:block;font-size:12px;color:#aeb9d8;margin-bottom:8px}.control select{width:100%;background:#111a35;color:#f4f6ff;border:1px solid #34436e;border-radius:9px;padding:10px;font:inherit;font-size:13px}
+.checkrow{display:flex;align-items:center;justify-content:space-between;padding:13px 0;border-bottom:1px solid var(--line);font-size:13px;color:#dce3f9}.switch{accent-color:#9c48ff;width:18px;height:18px}
+.generate-row{display:flex;align-items:center;gap:15px;flex-wrap:wrap;margin-top:19px}.generate-row small{color:#8f9abb;font-size:12px}.result{margin-top:20px;padding:15px;border:1px solid #2a4773;border-radius:13px;background:#09152a;color:#b8d8ee;display:none;line-height:1.6;font-size:13px}.result.show{display:block}
+.note{margin-top:22px;color:#8490b2;font-size:12px;line-height:1.6;border-top:1px solid var(--line);padding-top:15px}
+footer{border-top:1px solid var(--line);padding:27px 0;color:#8994b4;font-size:13px}.footerin{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+@media(max-width:850px){.hero{grid-template-columns:1fr;padding-top:48px}.hero-card img{min-height:240px}.features{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.navlinks{display:none}}
+@media(max-width:520px){h1{letter-spacing:-1.8px}.features{grid-template-columns:1fr 1fr;gap:9px}.feature{padding:15px}.feature p{font-size:12px}.studio{padding:16px}.controls{grid-template-columns:1fr 1fr}.brand{font-size:20px}}
+</style>
+</head>
+<body>
+<nav><div class="wrap" style="display:flex;align-items:center;justify-content:space-between;width:92%">
+<a class="brand" href="#"><span class="brand-mark">▶</span><span>AI Fetcher</span></a>
+<div class="navlinks"><a href="#features">Features</a><a href="#studio">AI Studio</a><a href="#how">How it works</a></div>
+<a class="nav-cta" href="#studio">Start Creating</a>
+</div></nav>
+<main>
+<section class="wrap hero">
+<div><div class="eyebrow">✦ Your all-in-one creative AI studio</div>
+<h1>Turn your ideas into <span class="gradient">stunning AI content.</span></h1>
+<p class="lead">Create beautiful images and cinematic videos from a simple prompt. Plan for natural voice, perfectly timed music and immersive sound in one creative workspace.</p>
+<div class="hero-actions"><a class="primary" href="#studio">Start Creating Now&nbsp; →</a><a class="secondary" href="#features">Explore Features</a></div>
+<div class="trust"><span>Image creation</span><span>Video studio</span><span>Voice & music controls</span></div></div>
+<div class="hero-card"><img src="assets/ai-fetcher-banner.png" alt="AI Fetcher creative studio banner" onerror="this.style.display='none';this.parentElement.style.minHeight='300px';this.parentElement.style.background='radial-gradient(circle at 50% 40%,#294d9b,#0c1430 65%)'"></div>
+</section>
+<section class="section wrap" id="features"><div class="section-head"><h2>Everything you need to <span class="gradient">create</span></h2><p>Two simple creative workflows, with the audio controls you need for a polished video.</p></div>
+<div class="features">
+<div class="feature"><div class="feature-icon">▧</div><h3>AI Image Generator</h3><p>Turn text descriptions into original visual concepts and artwork.</p></div>
+<div class="feature"><div class="feature-icon">▶</div><h3>AI Video Studio</h3><p>Build a video from a prompt or an image, with scene and motion direction.</p></div>
+<div class="feature"><div class="feature-icon">♫</div><h3>Human-style Voice</h3><p>Plan expressive narration with natural pacing, pauses and emotion.</p></div>
+<div class="feature"><div class="feature-icon">♪</div><h3>Music & Sound</h3><p>Choose a music mood and sound design to complement your video.</p></div>
+</div></section>
+<section class="section wrap" id="studio"><div class="section-head"><h2>Make something <span class="gradient">amazing</span></h2><p>Choose a workflow, describe what you imagine, and configure your creative output.</p></div>
+<div class="studio">
+<div class="studio-top"><h2>✦ AI Creation Studio</h2><span class="status">● Workspace preview</span></div>
+<div class="tabs"><button class="tab active" data-mode="image">▧ Image Generator</button><button class="tab" data-mode="video">▶ Video Studio</button></div>
+<div class="grid"><div>
+<div class="field"><label for="prompt">Describe what you want to create</label><textarea id="prompt" placeholder="Example: A cinematic, photorealistic shot of a woman walking through a rainy neon-lit Tokyo street at night, natural reflections, subtle camera movement..."></textarea><div class="hint">Tip: Include the subject, setting, lighting, camera style and mood.</div></div>
+<div class="upload"><span>＋</span><div><strong>Reference image (optional)</strong><br><small>Upload an image for image-to-video or visual guidance.</small></div><input type="file" id="reference" accept="image/*"></div>
+</div><div>
+<div class="controls">
+<div class="control"><label for="ratio">Aspect ratio</label><select id="ratio"><option>16:9 Landscape</option><option>9:16 Portrait</option><option>1:1 Square</option><option>4:5 Social</option></select></div>
+<div class="control"><label for="quality">Quality target</label><select id="quality"><option>High quality</option><option>Standard</option><option>Maximum (if supported)</option></select></div>
+<div class="control video-only"><label for="duration">Video duration</label><select id="duration"><option>5 seconds</option><option>10 seconds</option><option>15 seconds</option><option>30 seconds</option></select></div>
+<div class="control video-only"><label for="voice">Voice style</label><select id="voice"><option>Natural conversational</option><option>Warm storyteller</option><option>Confident presenter</option><option>Energetic</option><option>No voice</option></select></div>
+<div class="control video-only"><label for="music">Background music</label><select id="music"><option>Cinematic ambient</option><option>Uplifting</option><option>Emotional piano</option><option>Electronic</option><option>No music</option></select></div>
+<div class="control video-only"><label for="language">Narration language</label><select id="language"><option>English</option><option>Hindi</option><option>Hinglish</option><option>Urdu</option><option>Other / configure later</option></select></div>
+</div>
+<div class="checkrow video-only"><span>Include realistic environmental sound</span><input class="switch" type="checkbox" id="sfx" checked></div>
+<div class="checkrow video-only"><span>Prioritize lip-sync accuracy</span><input class="switch" type="checkbox" id="lipsync" checked></div>
+<div class="checkrow"><span>Keep subject visually consistent</span><input class="switch" type="checkbox" id="consistent" checked></div>
+</div></div>
+<div class="generate-row"><button class="primary" id="generate">Generate Image →</button><small id="mode-help">Image workflow selected.</small></div>
+<div class="result" id="result" role="status"></div>
+<div class="note"><strong>Integration note:</strong> This is a working front-end prototype. Real image/video generation, voice synthesis, music generation and lip-sync require connected provider APIs and server-side API keys. Do not put secret API keys in browser code.</div>
+</div></section>
+<section class="section wrap" id="how"><div class="section-head"><h2>From idea to creation</h2><p>Start with a prompt, choose your output settings, then connect a generation provider to render the final result.</p></div></section>
+</main>
+<footer><div class="wrap footerin"><span>© 2026 AI Fetcher. Create · Generate · Explore.</span><span>Built for creative possibilities ✦</span></div></footer>
+<script>
+const tabs=[...document.querySelectorAll('.tab')], videoOnly=[...document.querySelectorAll('.video-only')], generate=document.getElementById('generate'), result=document.getElementById('result'), prompt=document.getElementById('prompt');
+let mode='image';
+function setMode(next){mode=next;tabs.forEach(t=>t.classList.toggle('active',t.dataset.mode===mode));videoOnly.forEach(el=>el.style.display=mode==='video'?'flex':'none');generate.textContent=mode==='video'?'Generate Video →':'Generate Image →';document.getElementById('mode-help').textContent=mode==='video'?'Video workflow: voice, music and sound options are available.':'Image workflow selected.';result.classList.remove('show')}
+tabs.forEach(t=>t.addEventListener('click',()=>setMode(t.dataset.mode)));setMode('image');
+generate.addEventListener('click',()=>{const text=prompt.value.trim();if(!text){result.textContent='Please enter a prompt first. Describe the image or video you want to create.';result.classList.add('show');prompt.focus();return}
+const file=document.getElementById('reference').files[0];const details=mode==='video'?`Duration: ${document.getElementById('duration').value}; voice: ${document.getElementById('voice').value}; language: ${document.getElementById('language').value}; music: ${document.getElementById('music').value}; environmental sound: ${document.getElementById('sfx').checked?'on':'off'}; lip-sync priority: ${document.getElementById('lipsync').checked?'on':'off'}`:`Aspect ratio: ${document.getElementById('ratio').value}; quality: ${document.getElementById('quality').value}`;
+result.innerHTML='<strong>✨ Your creation brief is ready.</strong><br>This prototype has captured your settings. To render a real '+(mode==='video'?'video':'image')+', connect a generation API on the server.<br><span style="color:#8da9c8"> '+details+(file?'; reference image: '+file.name:'')+'</span>';result.classList.add('show')});
+</script>
+</body></html>
